@@ -1,0 +1,57 @@
+﻿<Page x:Class="Plant01.WCS.Views.SortingBatteryModel.DefaultPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:uc="clr-namespace:Plant01.UI.Controls;assembly=Plant01.UI"
+      mc:Ignorable="d"
+      Background="White">
+
+    <Grid Margin="10,5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="65" />
+                    <ColumnDefinition Width="125" />
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <Button Style="{StaticResource ButtonStyle.Primary }" Content="查询" Click="Search" />
+                </Grid>
+                <Grid Grid.Column="1">
+                    <Button Style="{StaticResource ButtonStyle.Success }" Content="新增产品类型" Click="Add"/>
+                </Grid>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="1">
+            <DataGrid x:Name="DataGridBox" Style="{StaticResource DataGridStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="产线" Width="100" Binding="{ Binding Path=LineCode }" />
+                    <DataGridTextColumn Header="01线" Width="*" Binding="{ Binding Path=L1ProductModel, Converter={StaticResource EmptyValueConverter }}" />
+                    <DataGridTextColumn Header="02线" Width="*" Binding="{Binding Path=L2ProductModel, Converter={StaticResource EmptyValueConverter }}"  />
+                    <DataGridTextColumn Header="更新时间" Width="140" Binding="{ Binding Path=UpdatedAt, Converter={StaticResource DateTimeConverter }}" />
+                    <DataGridTextColumn Header="创建时间" Width="140" Binding="{ Binding Path=CreatedAt, Converter={StaticResource DateTimeConverter }}" />
+                    <DataGridTemplateColumn Header="操作" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource ButtonStyle.Danger.Plain}" Height="25" Content="编辑" Click="Update" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+        <Grid Grid.Row="2">
+            <uc:PagerControl x:Name="ucPager" 
+                             FirstPage="QueryHandler" 
+                             PreviousPage="QueryHandler" 
+                             NextPage="QueryHandler" 
+                             LastPage="QueryHandler" 
+                             PageSizeChange="QueryHandler" />
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,582 @@
+{
+    "rows": [
+        {
+            "identification": "04QCE18245600JD970006888",
+            "locationBat": "1-1",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970006888无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970006892",
+            "locationBat": "1-2",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970006892无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970007178",
+            "locationBat": "1-3",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970007178无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970007487",
+            "locationBat": "1-4",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970007487无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970007762",
+            "locationBat": "1-5",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970007762无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970007774",
+            "locationBat": "1-6",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970007774无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970007775",
+            "locationBat": "1-7",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970007775无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970007782",
+            "locationBat": "1-8",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970007782无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970008494",
+            "locationBat": "1-9",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970008494无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970008495",
+            "locationBat": "1-10",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970008495无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970008498",
+            "locationBat": "1-11",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970008498无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18245600JD970008499",
+            "locationBat": "1-12",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18245600JD970008499无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008416",
+            "locationBat": "1-13",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008416无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008451",
+            "locationBat": "1-14",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008451无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008453",
+            "locationBat": "1-15",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008453无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008454",
+            "locationBat": "1-16",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008454无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008518",
+            "locationBat": "1-17",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008518无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008519",
+            "locationBat": "1-18",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008519无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008520",
+            "locationBat": "1-19",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008520无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008521",
+            "locationBat": "1-20",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008521无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008522",
+            "locationBat": "1-21",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008522无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008523",
+            "locationBat": "1-22",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008523无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008524",
+            "locationBat": "1-23",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008524无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008525",
+            "locationBat": "1-24",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008525无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008526",
+            "locationBat": "2-1",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008526无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008527",
+            "locationBat": "2-2",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008527无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008528",
+            "locationBat": "2-3",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008528无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008529",
+            "locationBat": "2-4",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008529无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008530",
+            "locationBat": "2-5",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008530无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008531",
+            "locationBat": "2-6",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008531无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008532",
+            "locationBat": "2-7",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008533",
+            "locationBat": "2-8",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008534",
+            "locationBat": "2-9",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008535",
+            "locationBat": "2-10",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008536",
+            "locationBat": "2-11",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008537",
+            "locationBat": "2-12",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008538",
+            "locationBat": "2-13",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008538无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008539",
+            "locationBat": "2-14",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008540",
+            "locationBat": "2-15",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008541",
+            "locationBat": "2-16",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008541无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008542",
+            "locationBat": "2-17",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008543",
+            "locationBat": "2-18",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008543无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008544",
+            "locationBat": "2-19",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008545",
+            "locationBat": "2-20",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008546",
+            "locationBat": "2-21",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008546无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008547",
+            "locationBat": "2-22",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008547无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008548",
+            "locationBat": "2-23",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008548无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008549",
+            "locationBat": "2-24",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008549无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008550",
+            "locationBat": "3-1",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008550无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008551",
+            "locationBat": "3-2",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008551无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008552",
+            "locationBat": "3-3",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008552无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008553",
+            "locationBat": "3-4",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008553无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008554",
+            "locationBat": "3-5",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008554无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008555",
+            "locationBat": "3-6",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008555无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008556",
+            "locationBat": "3-7",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008556无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008557",
+            "locationBat": "3-8",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008557无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008558",
+            "locationBat": "3-9",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008558无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008559",
+            "locationBat": "3-10",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008559无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008560",
+            "locationBat": "3-11",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008560无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008561",
+            "locationBat": "3-12",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008561无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008562",
+            "locationBat": "3-13",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008562无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008563",
+            "locationBat": "3-14",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008563无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008564",
+            "locationBat": "3-15",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008565",
+            "locationBat": "3-16",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008566",
+            "locationBat": "3-17",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008567",
+            "locationBat": "3-18",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008567无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008568",
+            "locationBat": "3-19",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008568无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008569",
+            "locationBat": "3-20",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008569无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008570",
+            "locationBat": "3-21",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008570无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008571",
+            "locationBat": "3-22",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008571无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008572",
+            "locationBat": "3-23",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008572无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008573",
+            "locationBat": "3-24",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008573无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008574",
+            "locationBat": "4-1",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008574无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008575",
+            "locationBat": "4-2",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008575无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008576",
+            "locationBat": "4-3",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008576无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008577",
+            "locationBat": "4-4",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008577无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008578",
+            "locationBat": "4-5",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008578无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008579",
+            "locationBat": "4-6",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008580",
+            "locationBat": "4-7",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008581",
+            "locationBat": "4-8",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008582",
+            "locationBat": "4-9",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008583",
+            "locationBat": "4-10",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008584",
+            "locationBat": "4-11",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008585",
+            "locationBat": "4-12",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008586",
+            "locationBat": "4-13",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008587",
+            "locationBat": "4-14",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008588",
+            "locationBat": "4-15",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008589",
+            "locationBat": "4-16",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008590",
+            "locationBat": "4-17",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008591",
+            "locationBat": "4-18",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008592",
+            "locationBat": "4-19",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008593",
+            "locationBat": "4-20",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008593无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008594",
+            "locationBat": "4-21",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008595",
+            "locationBat": "4-22",
+            "packResult": false,
+            "packFalseReason": "当前工艺P5001未获取到工艺路线步骤信息！"
+        },
+        {
+            "identification": "04QCE18255900JD970008596",
+            "locationBat": "4-23",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008596无对应WORKING状态的EO"
+        },
+        {
+            "identification": "04QCE18255900JD970008597",
+            "locationBat": "4-24",
+            "packResult": false,
+            "packFalseReason": "该条码04QCE18255900JD970008597无对应WORKING状态的EO"
+        }
+    ],
+    "success": true,
+    "total": 96
+}

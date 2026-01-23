@@ -1,0 +1,21 @@
+﻿<Application x:Class="Plant01.WCS.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:gripper="clr-namespace:Plant01.WCS.Cores.Converters">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <!--机器夹-->
+            <gripper:FromSegmentConverter x:Key="FromSegmentConverter" />
+            <gripper:ToSegmentConverter x:Key="ToSegmentConverter" />
+
+            <ResourceDictionary.MergedDictionaries>
+                <!--木瓜UI库-->
+                <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Generic.xaml" />
+                <!--图片-->
+                <!--<ResourceDictionary Source="resources/Images/Image.xaml" />-->
+                <ResourceDictionary Source="resources/Images/Icon.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

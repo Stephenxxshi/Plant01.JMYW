@@ -1,0 +1,95 @@
+﻿<Page x:Class="Plant01.WCS.Views.SortingBattery.DefaultPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:uc="clr-namespace:Plant01.UI.Controls;assembly=Plant01.UI"
+      mc:Ignorable="d"
+      Background="White">
+
+    <Grid Margin="10,5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="60" />
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="60" />
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="65" />
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <TextBlock Style="{StaticResource TextBlockStyle.TextRight }" Text="电芯位置：" />
+                </Grid>
+                <Grid Grid.Column="1">
+                    <ComboBox x:Name="cbBatteryPos" Style="{StaticResource ComboBoxStyle.Default}">
+                        <ComboBoxItem Tag="">全部</ComboBoxItem>
+                        <ComboBoxItem Tag="01">01线</ComboBoxItem>
+                        <ComboBoxItem Tag="02">02线</ComboBoxItem>
+                    </ComboBox>
+                </Grid>
+                <Grid Grid.Column="2">
+                    <TextBlock Style="{StaticResource TextBlockStyle.TextRight }" Text="电芯条码：" />
+                </Grid>
+                <Grid Grid.Column="3">
+                    <TextBox Style="{StaticResource TextBoxStyle.AutoWidth}" x:Name="tbIdentification" />
+                </Grid>
+                <Grid Grid.Column="4">
+                    <TextBlock Style="{StaticResource TextBlockStyle.TextRight }" Text="料框码：" />
+                </Grid>
+                <Grid Grid.Column="5">
+                    <TextBox Style="{StaticResource TextBoxStyle.AutoWidth}" x:Name="tbPalletCode" />
+                </Grid>
+                <Grid Grid.Column="6">
+                    <TextBlock Style="{StaticResource TextBlockStyle.TextRight }" Text="托盘码：" />
+                </Grid>
+                <Grid Grid.Column="7">
+                    <TextBox Style="{StaticResource TextBoxStyle.AutoWidth}" x:Name="tbContainerCode" />
+                </Grid>
+                <Grid Grid.Column="8">
+                    <Button Style="{StaticResource ButtonStyle.Primary }" HorizontalAlignment="Left" Content="查询" Click="Search" />
+                </Grid>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="1">
+            <DataGrid x:Name="DataGridBox" Style="{StaticResource DataGridStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="产线" Width="100" Binding="{ Binding Path=LineCode }" />
+                    <DataGridTextColumn Header="线位" Width="65" Binding="{ Binding Path=Location, StringFormat={}{0:00}}" />
+                    <DataGridTextColumn Header="类型" Width="60" Binding="{ Binding Path=ProductType }" />
+                    <DataGridTextColumn Header="电芯条码" Width="200" Binding="{ Binding Path=Identification }" />
+                    <DataGridTextColumn Header="料框码" Width="120" Binding="{ Binding Path=PalletCode}" />
+                    <DataGridTextColumn Header="通道位" Width="60" Binding="{Binding Path=OriginalSolt}"  />
+                    <DataGridTextColumn Header="托盘层" Width="60" Binding="{ Binding Path=FinalLayer, Converter={StaticResource EmptyValueConverter }}" />
+                    <DataGridTextColumn Header="托盘号" Width="160" Binding="{ Binding Path=ContainerCode, Converter={StaticResource EmptyValueConverter }}" />
+                    <DataGridTextColumn Header="打包结果" Width="*" Binding="{ Binding Path=PackResult, Converter={StaticResource EmptyValueConverter }}" />
+                    <DataGridTextColumn Header="更新时间" Width="140" Binding="{ Binding Path=UpdatedAt, Converter={StaticResource DateTimeConverter }}" />
+                    <DataGridTextColumn Header="创建时间" Width="140" Binding="{ Binding Path=CreatedAt, Converter={StaticResource DateTimeConverter }}" />
+                    <DataGridTemplateColumn Header="操作" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource ButtonStyle.Danger.Plain}" Height="25" Content="删除" Click="Delete" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+        <Grid Grid.Row="2">
+            <uc:PagerControl x:Name="ucPager" 
+                             FirstPage="QueryHandler" 
+                             PreviousPage="QueryHandler" 
+                             NextPage="QueryHandler" 
+                             LastPage="QueryHandler" 
+                             PageSizeChange="QueryHandler" />
+        </Grid>
+    </Grid>
+</Page>

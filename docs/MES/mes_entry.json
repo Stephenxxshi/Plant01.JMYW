@@ -1,0 +1,174 @@
+{
+    "rows": [
+        {
+            "identification": "04QCE18245600JD970006888",
+            "locationBat": "20",
+            "loadObjectId": "17479976.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970006892",
+            "locationBat": "19",
+            "loadObjectId": "17479490.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970007178",
+            "locationBat": "8",
+            "loadObjectId": "17481566.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970007487",
+            "locationBat": "1",
+            "loadObjectId": "17525945.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970007762",
+            "locationBat": "9",
+            "loadObjectId": "17484366.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970007774",
+            "locationBat": "2",
+            "loadObjectId": "17485221.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970007775",
+            "locationBat": "7",
+            "loadObjectId": "17484454.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970007782",
+            "locationBat": "10",
+            "loadObjectId": "17484464.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970008494",
+            "locationBat": "21",
+            "loadObjectId": "17488547.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970008495",
+            "locationBat": "22",
+            "loadObjectId": "17487865.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970008498",
+            "locationBat": "23",
+            "loadObjectId": "17487874.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18245600JD970008499",
+            "locationBat": "24",
+            "loadObjectId": "17488558.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008416",
+            "locationBat": "11",
+            "loadObjectId": "17486254.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008451",
+            "locationBat": "12",
+            "loadObjectId": "17487226.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008453",
+            "locationBat": "16",
+            "loadObjectId": "17487220.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008454",
+            "locationBat": "15",
+            "loadObjectId": "17487225.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008518",
+            "locationBat": "4",
+            "loadObjectId": "17487347.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008519",
+            "locationBat": "3",
+            "loadObjectId": "17486843.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008520",
+            "locationBat": "6",
+            "loadObjectId": "17486846.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008521",
+            "locationBat": "5",
+            "loadObjectId": "17486848.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008522",
+            "locationBat": "14",
+            "loadObjectId": "17486850.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008523",
+            "locationBat": "13",
+            "loadObjectId": "17486852.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008524",
+            "locationBat": "18",
+            "loadObjectId": "17486854.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        },
+        {
+            "identification": "04QCE18255900JD970008525",
+            "locationBat": "17",
+            "loadObjectId": "17486858.1",
+            "tierNum": null,
+            "qualityStatus": "OK"
+        }
+    ],
+    "success": true,
+    "total": 24
+}

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<Authors>Xuz</Authors>
+		<Version>1.0.0.0</Version>
+		<Company>上海木瓜软件科技有限公司</Company>
+		<Copyright>上海木瓜软件科技有限公司</Copyright>
+		<AssemblyName>Plant01.Frameworks</AssemblyName>
+		<RootNamespace>Plant01.Frameworks</RootNamespace>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>annotations</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+	<ItemGroup>
+	  <None Remove="NLog.config" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Content Include="NLog.config">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="NLog" Version="6.0.7" />
+		<PackageReference Include="Quartz" Version="3.15.1" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<Authors>Xuz</Authors>
+		<Version>1.0.0.0</Version>
+		<Company>上海木瓜软件科技有限公司</Company>
+		<Copyright>上海木瓜软件科技有限公司</Copyright>
+		<AssemblyName>Plant01.UI</AssemblyName>
+		<RootNamespace>Plant01.UI</RootNamespace>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>annotations</Nullable>
+		<UseWPF>true</UseWPF>
+	</PropertyGroup>
+	<ItemGroup>
+		<None Remove="Images\Background\Header.png" />
+		<None Remove="Images\Background\NoData.png" />
+		<None Remove="Images\Icon\Home.png" />
+		<None Remove="Images\Icon\TabClose.png" />
+		<None Remove="Images\Icon\TabCloseHover.png" />
+		<None Remove="Images\Icon\WindowClose.png" />
+		<None Remove="Images\Icon\WindowMaximized.png" />
+		<None Remove="Images\Icon\WindowMinimized.png" />
+		<None Remove="Images\Icon\WindowNormal.png" />
+		<None Remove="Images\Logo\Papaya.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Background\Header.png" />
+		<Resource Include="Images\Background\NoData.png" />
+		<Resource Include="Images\Icon\Home.png" />
+		<Resource Include="Images\Icon\Offline.png" />
+		<Resource Include="Images\Icon\Online.png" />
+		<Resource Include="Images\Icon\TabClose.png" />
+		<Resource Include="Images\Icon\TabCloseHover.png" />
+		<Resource Include="Images\Icon\WindowClose.png" />
+		<Resource Include="Images\Icon\WindowMaximized.png" />
+		<Resource Include="Images\Icon\WindowMinimized.png" />
+		<Resource Include="Images\Icon\WindowNormal.png" />
+		<Resource Include="Images\Logo\Papaya.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="System.Management" Version="10.0.2" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\Plant01.Frameworks\Plant01.Frameworks.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,31 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <FontFamily x:Key="DefaultFontFamily">Microsoft YaHei UI</FontFamily>
+
+    <!--<Color x:Key="IconColor">#357CA5</Color>-->
+
+    <Brush x:Key="DefaultBackgroundColor">#23333A</Brush>
+    <Brush x:Key="DefaultBorderBrushColor">#c0c4cc</Brush>
+
+    <Brush x:Key="Default">#606266</Brush>
+    <Brush x:Key="Primary">#409EFF</Brush>
+    <Brush x:Key="Success">#67C23A</Brush>
+    <Brush x:Key="Info">#909399</Brush>
+    <Brush x:Key="Warning">#E6A23C</Brush>
+    <Brush x:Key="Danger">#F56C6C</Brush>
+
+    <Brush x:Key="DefaultDark">#303133</Brush>
+    <Brush x:Key="PrimaryDark">#337ecc</Brush>
+    <Brush x:Key="SuccessDark">#529b2e</Brush>
+    <Brush x:Key="InfoDark">#73767a</Brush>
+    <Brush x:Key="WarningDark">#b88230</Brush>
+    <Brush x:Key="DangerDark">#c45656</Brush>
+
+    <Brush x:Key="Color_1">#c41d7f</Brush>
+    <Brush x:Key="Color_2">#08979c</Brush>    
+    <Brush x:Key="Color_3">#9F580E</Brush>
+    <Brush x:Key="Color_4">#5C549F</Brush>
+    <Brush x:Key="Color_5">#c0c4cc</Brush>
+
+</ResourceDictionary>

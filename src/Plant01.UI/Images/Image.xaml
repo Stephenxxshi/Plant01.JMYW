@@ -1,0 +1,20 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <BitmapImage x:Key="Online" UriSource="pack://application:,,,/Plant01.UI;component/Images/Icon/Online.png"  />
+    <BitmapImage x:Key="Offline" UriSource="pack://application:,,,/Plant01.UI;component/Images/Icon/Offline.png"  />
+
+    <BitmapImage x:Key="HeaderBackground" UriSource="pack://application:,,,/Plant01.UI;component/Images/Background/Header.png"  />
+    <BitmapImage x:Key="NoDataBackground" UriSource="pack://application:,,,/Plant01.UI;component/Images/Background/NoData.png"  />
+
+    <BitmapImage x:Key="PapayaLogo" UriSource="pack://application:,,,/Plant01.UI;component/Images/Logo/Papaya.png"  />
+    <BitmapImage x:Key="HomeIcon" UriSource="pack://application:,,,/Plant01.UI;component/Images/Icon/Home.png"  />
+
+    <ImageBrush x:Key="WindowNormal" ImageSource="pack://application:,,,/Plant01.UI;component/Images/Icon/WindowNormal.png"  />
+    <ImageBrush x:Key="WindowMinimized" ImageSource="pack://application:,,,/Plant01.UI;component/Images/Icon/WindowMinimized.png"  />
+    <ImageBrush x:Key="WindowMaximized" ImageSource="pack://application:,,,/Plant01.UI;component/Images/Icon/WindowMaximized.png"  />
+    <ImageBrush x:Key="WindowClose" ImageSource="pack://application:,,,/Plant01.UI;component/Images/Icon/WindowClose.png"  />
+    <ImageBrush x:Key="TabClose" ImageSource="pack://application:,,,/Plant01.UI;component/Images/Icon/TabClose.png"  />
+    <ImageBrush x:Key="TabCloseHover" ImageSource="pack://application:,,,/Plant01.UI;component/Images/Icon/TabCloseHover.png"  />
+
+</ResourceDictionary>

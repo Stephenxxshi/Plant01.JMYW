@@ -1,0 +1,39 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:Plant01.UI.Converters">
+
+    <!--转换器-->
+    <converters:BoolConverter x:Key="BoolConverter" />
+    <converters:DateConverter x:Key="DateConverter" />
+    <converters:DateTimeConverter x:Key="DateTimeConverter" />
+    <converters:EmptyValueConverter x:Key="EmptyValueConverter" />
+    <converters:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
+    <converters:NoDataConverter x:Key="NoDataConverter" />
+
+    <ResourceDictionary.MergedDictionaries>
+        <!--图片资源-->
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Images/Image.xaml" />
+        <!--全局样式-->
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/Global.xaml" />
+        <!--样式资源-->
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/Border.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/Button.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/CheckBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/ComboBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/ContextMenu.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/DataGrid.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/DatePicker.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/Frame.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/GroupBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/Image.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/ListBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/ListView.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/Menu.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/PasswordBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/RadioButton.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/TabControl.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/TextBlock.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/TextBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Plant01.UI;component/Themes/TreeView.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>
