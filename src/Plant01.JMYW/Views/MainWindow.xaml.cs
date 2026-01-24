@@ -21,6 +21,7 @@ namespace Plant01.WCS.Views
         public MainWindow()
         {
             InitializeComponent();
+            Instances.Logs.Add("系统启动...");
             // 初始事件
             InitializeEvent();
         }

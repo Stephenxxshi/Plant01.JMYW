@@ -39,7 +39,7 @@ public static class Instances
     {
         var builder = new DbContextOptionsBuilder<AppDbContext>()
 #if DEBUG
-            .UseNpgsql("Host=127.0.0.1;Username=postgres;Password=papaya;Database=plant01_eve_wcs")
+            .UseNpgsql("Host=127.0.0.1;Username=postgres;Password=geciwuai;Database=plant01_eve_wcs")
 #else
             .UseNpgsql("Host=127.0.0.1;Username=postgres;Password=postgres;Database=plant01_wcs")
 #endif

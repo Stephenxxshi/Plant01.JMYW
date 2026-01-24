@@ -1,0 +1,30 @@
+﻿DATA_BLOCK "DB80_上位机读"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   STRUCT 
+      心跳 : Byte;   // 每500ms，1-255循环
+      上位机运行状态 : Byte;
+      "20扫码成功" : Int;   // 1：扫码成功；2：扫码失败
+      "24扫码成功" : Int;   // 1：扫码成功；2：扫码失败
+      "09扫码成功" : Int;   // 1：扫码成功；2：扫码失败
+      X20条码信息 : Array[0..19] of Char;
+      X24条码信息 : Array[0..19] of Char;
+      X09条码信息 : Array[0..19] of Char;
+      抓取位置编号 : Int;   // 料框：201…206、241…246；缓存台：301…305；（当缓存台超过四块后，会优先抓取）
+      抓取数量信息 : Int;   // 0-15
+      信息对比 : Int;
+      放置去向 : Int;
+      托盘放置位置 : Int;
+      缓存台首位 : Int;
+      缓存台末位 : Int;
+      放置完成 : Int;
+      放置失败报警 : Int;
+      满垛出库信号 : Int;
+      缓存台报警 : Int;
+   END_STRUCT;
+
+
+BEGIN
+
+END_DATA_BLOCK
+

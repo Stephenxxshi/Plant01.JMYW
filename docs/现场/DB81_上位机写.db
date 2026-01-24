@@ -1,0 +1,41 @@
+﻿DATA_BLOCK "DB81_上位机写"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   STRUCT 
+      心跳 : Int;
+      X20条码确认 : Int;
+      X24条码确认 : Int;
+      X09条码确认 : Int;
+      X20电芯位置21 : Byte;
+      X20电芯位置43 : Byte;
+      X20电芯位置65 : Byte;
+      X20备用1 : Byte;
+      X20备用2 : Int;
+      X20备用3 : Int;
+      X20备用4 : Int;
+      X20备用5 : Int;
+      X20备用6 : Int;
+      X24电芯位置21 : Byte;
+      X24电芯位置43 : Byte;
+      X24电芯位置65 : Byte;
+      X24备用1 : Byte;
+      X24备用2 : Int;
+      X24备用3 : Int;
+      X24备用4 : Int;
+      X24备用5 : Int;
+      X24备用6 : Int;
+      放置完成确认 : Int;
+      组盘成功 : Int;
+      X20请求位置失败 : Int;
+      X24请求位置失败 : Int;
+      X24备用11 : Int;
+      X24备用12 : Int;
+      X24备用13 : Int;
+      X24备用14 : Bool;
+   END_STRUCT;
+
+
+BEGIN
+
+END_DATA_BLOCK
+

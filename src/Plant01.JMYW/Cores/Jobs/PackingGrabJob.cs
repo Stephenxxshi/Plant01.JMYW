@@ -49,7 +49,7 @@ public class PackingGrabJob : IJob
         var destination = plcData.PutDestination;
         if (destination != 1 && destination != 2)
         {
-            Instances.Logs.Add($"{message} >>> 终点位置无效");
+            //Instances.Logs.Add($"{message} >>> 终点位置无效");
             return;
         }
 
@@ -59,11 +59,13 @@ public class PackingGrabJob : IJob
         var device = await dbContext.PackingDevice.SingleAsync(m => m.LineCode == plcData.UDID);
 
         // 转换PLC抓取数据 -> 抓取位置、电芯槽位
+        Instances.Logs.Add($"{message} >>> 解析抓取数据");
         PackingHelper.ParseGrabbedSegment(plcData.GrabbedSegment, plcData.GrabbedArray, out short grabPosition, out short[] grabSlots);
-
+        Instances.Logs.Add($"{message} >>> 最终抓取位置：{grabPosition}线，电芯槽位：{string.Join("，", grabSlots)}");
         // 托盘
         if (destination == 1)
         {
+            Instances.Logs.Add($"{message} >>> 去托盘");
             if (!plcData.X09ScanSuccess)
             {
                 Instances.Logs.Add($"{message} >>> [ 09线 ] 未识别到读码信号");
@@ -135,10 +137,10 @@ public class PackingGrabJob : IJob
         {
             if (grabPosition != 20 && grabPosition != 24)
             {
-                Instances.Logs.Add($"{message} >>> 起点位置无效");
+                //Instances.Logs.Add($"{message} >>> 起点位置无效");
                 return;
             }
-
+            Instances.Logs.Add($"{message} >>> 去缓存台");
             // 获取电芯
             var batteries = await dbContext.PackingBattery
                 .Where(m => m.LineCode == device.LineCode)

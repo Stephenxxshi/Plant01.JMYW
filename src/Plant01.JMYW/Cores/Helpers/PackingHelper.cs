@@ -257,7 +257,7 @@
                     break;
             }
             ;
-
+            Instances.Logs.Add($"解析抓取段：{grabbedSegment}，线位：{linePos}，槽位：{string.Join(",", slots)}");
             #region 过滤没有抓取的槽位
             var _indexes = new List<short>();
             for (var i = 0; i < slots.Length; i++)
@@ -268,6 +268,7 @@
                 }
             }
             slots = [.. _indexes];
+            Instances.Logs.Add($"过滤后槽位：{string.Join(",", slots)}");
             #endregion
         }
         #endregion
@@ -351,6 +352,7 @@
                     _ => []
                 };
             }
+            Instances.Logs.Add($"解析放置段：{putSegment}，层：{floor}，槽位：{string.Join(",", slots)}");
 
             #region 过滤没有抓取的槽位
             var _indexes = new List<short>();
@@ -362,6 +364,7 @@
                 }
             }
             slots = [.. _indexes];
+            Instances.Logs.Add($"过滤后槽位：{string.Join(",", slots)}");
             #endregion
         }
         #endregion
