@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DataTable Interval="1000" SleepTime="0">
+  <DataTableItem Name="上位机运行状态" Address="DB80.1" DataTypeCode="byte" />
+  <DataTableItem Name="20扫码成功" Address="DB80.2" DataTypeCode="short" />
+  <DataTableItem Name="24扫码成功" Address="DB80.4" DataTypeCode="short" />
+  <DataTableItem Name="09扫码成功" Address="DB80.6" DataTypeCode="short" />
+  <DataTableItem Name="X20条码信息" Address="DB80.8" DataTypeCode="string" Length="20" StringEncoding="ASCII" />
+  <DataTableItem Name="X24条码信息" Address="DB80.28" DataTypeCode="string" Length="20" StringEncoding="ASCII" />
+  <DataTableItem Name="X09条码信息" Address="DB80.48" DataTypeCode="string" Length="20" StringEncoding="ASCII" />
+  <DataTableItem Name="抓取位置编号" Description="料框：201…208、241…248；缓存台：301…305；（当缓存台超过四块后，会优先抓取）" Address="DB80.68" DataTypeCode="short" />
+  <DataTableItem Name="抓取数量信息" Description="0-15（4位二进制）" Address="DB80.70" DataTypeCode="short" />
+  <DataTableItem Name="信息对比" Description="废弃" Address="DB80.72" DataTypeCode="short" />
+  <DataTableItem Name="放置去向" Description="1：托盘；2：缓存台" Address="DB80.74" DataTypeCode="short" />
+  <DataTableItem Name="托盘放置位置" Description="1-72（码垛计数）" Address="DB80.76" DataTypeCode="short" />
+  <DataTableItem Name="缓存台放置首位" Address="DB80.78" DataTypeCode="short" />
+  <DataTableItem Name="缓存台放置末位" Address="DB80.80" DataTypeCode="short" />
+  <DataTableItem Name="放置完成" Description="1：等待WCS确认后清零，随后机器人继续下一个抓取动作；2：放置失败" Address="DB80.82" DataTypeCode="short" />
+  <DataTableItem Name="放置失败报警" Description="废弃" Address="DB80.84" DataTypeCode="short" />
+  <DataTableItem Name="满垛出库信号" Description="1：等待WCS组盘后，清零；随后机器人继续下一托盘的码垛" Address="DB80.86" DataTypeCode="short" />
+  <DataTableItem Name="缓存台报警" Description="废弃" Address="DB80.88" DataTypeCode="short" />
+</DataTable>

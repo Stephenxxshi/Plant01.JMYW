@@ -258,6 +258,7 @@
             }
             ;
             Instances.Logs.Add($"解析抓取段：{grabbedSegment}，线位：{linePos}，槽位：{string.Join(",", slots)}");
+
             #region 过滤没有抓取的槽位
             var _indexes = new List<short>();
             for (var i = 0; i < slots.Length; i++)

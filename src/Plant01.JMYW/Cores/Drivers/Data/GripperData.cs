@@ -112,7 +112,14 @@ namespace Plant01.WCS.Cores.Drivers.Data
         public bool[] GrabbedArray
         {
             get => grabbedArray;
-            set => SetProperty(ref grabbedArray, value);
+            set
+            {
+                if (grabbedArray != null && value != null && Enumerable.SequenceEqual(grabbedArray, value))
+                {
+                    return;
+                }
+                SetProperty(ref grabbedArray, value);
+            }
         }
         #endregion
 
@@ -147,7 +154,7 @@ namespace Plant01.WCS.Cores.Drivers.Data
         #region 放置托盘段
         private short putSegment;
         /// <summary>
-        /// 放置托盘段（一共防48个电芯，四个一组分成12个位置）
+        /// 放置托盘段（一共放48个电芯，四个一组分成12个位置）
         /// </summary>
         public short PutSegment
         {

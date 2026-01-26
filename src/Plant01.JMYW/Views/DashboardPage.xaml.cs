@@ -28,12 +28,20 @@ namespace Plant01.WCS.Views
             // 日志
             Instances.Logs.CollectionChanged += (sender, e) =>
             {
-                Dispatcher.Invoke(() =>
+                if (e.NewItems == null)
                 {
-                    if (e.NewItems == null)
-                    {
-                        return;
-                    }
+                    return;
+                }
+
+                // 在调用线程直接记录日志（避免占用UI线程进行IO操作）
+                foreach (var item in e.NewItems)
+                {
+                    LogUtility.LogInformation($"{item}");
+                }
+
+                // 异步更新UI，避免阻塞后台线程
+                Dispatcher.InvokeAsync(() =>
+                {
                     if (cbIsAutoScrollToEnd.IsChecked == true && tbLog.LineCount >= 300)
                     {
                         tbLog.Clear();
@@ -41,8 +49,6 @@ namespace Plant01.WCS.Views
                     foreach (var item in e.NewItems)
                     {
                         tbLog.AppendText($"[ {DateTime.Now:yyyy-MM-dd HH:mm:ss} ] => {item}{Environment.NewLine}");
-
-                        LogUtility.LogInformation($"{item}");
                     }
                     if (cbIsAutoScrollToEnd.IsChecked == true)
                     {

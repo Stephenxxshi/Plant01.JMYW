@@ -65,7 +65,7 @@ public class PackingGrabJob : IJob
         // 托盘
         if (destination == 1)
         {
-            Instances.Logs.Add($"{message} >>> 去托盘");
+            Instances.Logs.Add($"{message} >>> 抓到托盘");
             if (!plcData.X09ScanSuccess)
             {
                 Instances.Logs.Add($"{message} >>> [ 09线 ] 未识别到读码信号");
@@ -87,6 +87,8 @@ public class PackingGrabJob : IJob
                 return;
             }
 
+            string tmp = string.Join(',', grabSlots);
+            Instances.Logs.Add($"{message} >>> 抓取电芯详情： {tmp}");
             // 获取电芯
             var query = dbContext.PackingBattery
                 .Where(m => m.LineCode == device.LineCode)
@@ -114,7 +116,8 @@ public class PackingGrabJob : IJob
             }
 
             var batteries = await query.ToArrayAsync();
-
+            string join = string.Join(',', batteries.Select(o => o.Identification));
+            Instances.Logs.Add($"{message} >>> 查询到电芯数据 >>> {join} ");
             if (batteries.Length != putSlots.Length)
             {
                 Instances.Logs.Add($"{message} >>> 电芯记录：{batteries.Length} 个，放置电芯：{putSlots.Length}个，比对不通过");
@@ -140,7 +143,7 @@ public class PackingGrabJob : IJob
                 //Instances.Logs.Add($"{message} >>> 起点位置无效");
                 return;
             }
-            Instances.Logs.Add($"{message} >>> 去缓存台");
+            Instances.Logs.Add($"{message} >>> 抓到缓存台");
             // 获取电芯
             var batteries = await dbContext.PackingBattery
                 .Where(m => m.LineCode == device.LineCode)

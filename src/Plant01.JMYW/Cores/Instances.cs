@@ -30,6 +30,9 @@ public static class Instances
         }
     }
 
+    private static PooledDbContextFactory<AppDbContext>? _factory;
+    private static bool _isDatabaseEnsured;
+
     #region 数据池
     /// <summary>
     /// 数据池
@@ -37,7 +40,9 @@ public static class Instances
     /// <returns></returns>
     public static async Task<AppDbContext> GetDbContextAsync()
     {
-        var builder = new DbContextOptionsBuilder<AppDbContext>()
+        if (_factory == null)
+        {
+            var builder = new DbContextOptionsBuilder<AppDbContext>()
 #if DEBUG
             .UseNpgsql("Host=127.0.0.1;Username=postgres;Password=geciwuai;Database=plant01_eve_wcs")
 #else
@@ -45,10 +50,16 @@ public static class Instances
 #endif
             .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
 
-        var factory = new PooledDbContextFactory<AppDbContext>(builder.Options);
-        var dbContext = await factory.CreateDbContextAsync();
+            _factory = new PooledDbContextFactory<AppDbContext>(builder.Options);
+        }
+
+        var dbContext = await _factory.CreateDbContextAsync().ConfigureAwait(false);
 #if DEBUG
-        await dbContext.Database.EnsureCreatedAsync();
+        if (!_isDatabaseEnsured)
+        {
+            await dbContext.Database.EnsureCreatedAsync().ConfigureAwait(false);
+            _isDatabaseEnsured = true;
+        }
 #endif
         return dbContext;
     }
