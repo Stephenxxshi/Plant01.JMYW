@@ -178,7 +178,7 @@ public class PackingGrabJob : IJob
         }
 
         await plc.WriteGrabCompletedAsync();
-
+        Instances.Logs.Add("抓取结束！！！！！");
         jobDataMap.Put("Grabbed", true);
     }
 }

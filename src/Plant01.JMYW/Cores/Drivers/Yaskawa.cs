@@ -227,6 +227,7 @@ namespace Plant01.WCS.Cores.Drivers
             var result = await WriteInt16Async("DB81.36", 1);
             if (result.IsSuccess)
             {
+                Instances.Logs.Add($"放置完成确认");
                 return Response.ToSuccess();
             }
             return Response.ToFail(result.Message);

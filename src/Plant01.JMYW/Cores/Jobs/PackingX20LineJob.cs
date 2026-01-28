@@ -33,7 +33,7 @@ public class PackingX20LineJob : IJob
             return;
         }
 
-        // 获取料框号
+        // 获取条码信息
         string palletCode = plcData.X20Code;
         if (string.IsNullOrWhiteSpace(palletCode))
         {

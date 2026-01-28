@@ -49,6 +49,7 @@ public class PackingX24LineJob : IJob
 
         var device = await dbContext.PackingDevice.SingleAsync(m => m.LineCode == plcData.UDID);
 
+        // 查询MES电芯数据
         var response = await MesRepository.BatteryQuery(new MesBatteryQueryRequest
         {
             SiteCode = device.SiteCode,
