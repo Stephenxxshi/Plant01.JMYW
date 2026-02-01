@@ -315,7 +315,7 @@
                 floor = 7;
             }
 
-            if (productType == "M32")
+            if (productType == "M32" || productType == "A33")
             {
                 slots = (putSegment % 12) switch
                 {
@@ -334,7 +334,7 @@
                     _ => []
                 };
             }
-            else
+            if(productType == "M11")
             {
                 slots = (putSegment % 12) switch
                 {
@@ -353,7 +353,9 @@
                     _ => []
                 };
             }
-            Instances.Logs.Add($"解析放置段：{putSegment}，层：{floor}，槽位：{string.Join(",", slots)}");
+           
+
+                Instances.Logs.Add($"解析放置段：{putSegment}，层：{floor}，槽位：{string.Join(",", slots)}");
 
             #region 过滤没有抓取的槽位
             var _indexes = new List<short>();

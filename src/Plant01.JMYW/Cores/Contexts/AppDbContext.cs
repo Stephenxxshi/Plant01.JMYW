@@ -35,8 +35,8 @@ public class AppDbContext : DbContext
         builder.Entity<PackingDeviceTable>().HasData([
             new(){ Id = 1, SiteCode = "12J", LineCode = "12J-CPBZ-121", DeviceNo = "EVEDL12ZDDB01", ProductType = "M11", IpAddress = "192.169.0.182", Port = 102, LowerLeft = false, Clockwise = true },
             new(){ Id = 2, SiteCode = "12J", LineCode = "12J-CPBZ-122", DeviceNo = "EVEDL12ZDDB02", ProductType = "M11", IpAddress = "192.169.0.162", Port = 102, LowerLeft = true, Clockwise = true },
-            new(){ Id = 3, SiteCode = "12J", LineCode = "12J-CPBZ-123", DeviceNo = "EVEDL12ZDDB03", ProductType = "M11", IpAddress = "192.169.0.142", Port = 102, LowerLeft = false, Clockwise = true },
-            new(){ Id = 4, SiteCode = "12J", LineCode = "12J-CPBZ-124", DeviceNo = "EVEDL12ZDDB04", ProductType = "M32", IpAddress = "192.169.0.122", Port = 102, LowerLeft = true, Clockwise = false },
+            new(){ Id = 3, SiteCode = "12J", LineCode = "12J-CPBZ-123", DeviceNo = "EVEDL12ZDDB03", ProductType = "LF234", IpAddress = "192.169.0.142", Port = 102, LowerLeft = false, Clockwise = true },
+            new(){ Id = 4, SiteCode = "12J", LineCode = "12J-CPBZ-124", DeviceNo = "EVEDL12ZDDB04", ProductType = "A33", IpAddress = "192.169.0.122", Port = 102, LowerLeft = true, Clockwise = false },
             new(){ Id = 5, SiteCode = "12J", LineCode = "12J-CPBZ-125", DeviceNo = "EVEDL12ZDDB05", ProductType = "M32", IpAddress = "192.169.0.102", Port = 102, LowerLeft = false, Clockwise = true },
         ]);
 

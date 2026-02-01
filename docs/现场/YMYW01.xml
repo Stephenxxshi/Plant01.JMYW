@@ -18,4 +18,17 @@
   <DataTableItem Name="放置失败报警" Description="废弃" Address="DB80.84" DataTypeCode="short" />
   <DataTableItem Name="满垛出库信号" Description="1：等待WCS组盘后，清零；随后机器人继续下一托盘的码垛" Address="DB80.86" DataTypeCode="short" />
   <DataTableItem Name="缓存台报警" Description="废弃" Address="DB80.88" DataTypeCode="short" />
+  <DataTableItem Name="X20条码确认" Address="DB81.2" DataTypeCode="short" />
+  <DataTableItem Name="X24条码确认" Address="DB81.4" DataTypeCode="short" />
+  <DataTableItem Name="x09条码确认" Address="DB81.6" DataTypeCode="short" />
+  <DataTableItem Name="X20电芯位置21" Address="DB81.8" DataTypeCode="byte" />
+  <DataTableItem Name="X20电芯位置43" Address="DB81.9" DataTypeCode="byte" />
+  <DataTableItem Name="X20电芯位置65" Address="DB81.10" DataTypeCode="byte" />
+  <DataTableItem Name="X24电芯位置21" Address="DB81.22" DataTypeCode="byte" />
+  <DataTableItem Name="X24电芯位置43" Address="DB81.23" DataTypeCode="byte" />
+  <DataTableItem Name="X24电芯位置65" Address="DB81.24" DataTypeCode="byte" />
+  <DataTableItem Name="放置完成确认" Address="DB81.36" DataTypeCode="short" />
+  <DataTableItem Name="组盘成功" Address="DB81.38" DataTypeCode="short" />
+  <DataTableItem Name="X20请求位置失败" Address="DB81.40" DataTypeCode="short" />
+  <DataTableItem Name="X24请求位置失败" Address="DB81.42" DataTypeCode="short" />
 </DataTable>
