@@ -27,10 +27,10 @@ namespace Plant01.WCS.Cores.Contexts.Tables
         public string Identification { get; set; }
 
         [Comment("原始槽位"), Column(Order = 6)]
-        public short OriginalSolt { get; set; }
+        public int OriginalSolt { get; set; }
 
         [Comment("托盘层"), Column(Order = 7)]
-        public short? FinalLayer { get; set; }
+        public int? FinalLayer { get; set; }
 
         [Comment("打包结果"), Column(Order = 8)]
         public string? PackResult { get; set; }

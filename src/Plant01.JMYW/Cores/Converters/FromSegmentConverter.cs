@@ -20,7 +20,7 @@ namespace Plant01.WCS.Cores.Converters
 
             try
             {
-                PackingHelper.ParseGrabbedSegment(grabbedSegment, grabbedArray, out short linePos, out short[] slots);
+                PackingHelper.ParseGrabbedSegment(grabbedSegment, grabbedArray, out short linePos, out int[] slots);
 
                 var _pos = linePos switch
                 {

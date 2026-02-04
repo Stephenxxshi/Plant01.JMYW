@@ -33,11 +33,11 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder builder)
     {
         builder.Entity<PackingDeviceTable>().HasData([
-            new(){ Id = 1, SiteCode = "12J", LineCode = "12J-CPBZ-121", DeviceNo = "EVEDL12ZDDB01", ProductType = "M11", IpAddress = "192.169.0.182", Port = 102, LowerLeft = false, Clockwise = true },
-            new(){ Id = 2, SiteCode = "12J", LineCode = "12J-CPBZ-122", DeviceNo = "EVEDL12ZDDB02", ProductType = "M11", IpAddress = "192.169.0.162", Port = 102, LowerLeft = true, Clockwise = true },
-            new(){ Id = 3, SiteCode = "12J", LineCode = "12J-CPBZ-123", DeviceNo = "EVEDL12ZDDB03", ProductType = "LF234", IpAddress = "192.169.0.142", Port = 102, LowerLeft = false, Clockwise = true },
-            new(){ Id = 4, SiteCode = "12J", LineCode = "12J-CPBZ-124", DeviceNo = "EVEDL12ZDDB04", ProductType = "A33", IpAddress = "192.169.0.122", Port = 102, LowerLeft = true, Clockwise = false },
-            new(){ Id = 5, SiteCode = "12J", LineCode = "12J-CPBZ-125", DeviceNo = "EVEDL12ZDDB05", ProductType = "M32", IpAddress = "192.169.0.102", Port = 102, LowerLeft = false, Clockwise = true },
+            new(){ Id = 1, SiteCode = "12J", LineCode = "12J-CPBZ-121", ProductType = "M11", MaterialBoxRow = 2, MaterialBoxColumn = 16, PalletRowCount = 3, PalletColumnCount = 15, Lay = 1, DeviceNo = "EVEDL12ZDDB01", IpAddress = "192.169.0.182", Port = 102, LowerLeft = false, Clockwise = true },
+            new(){ Id = 2, SiteCode = "12J", LineCode = "12J-CPBZ-122", ProductType = "M11", MaterialBoxRow = 2, MaterialBoxColumn = 16, PalletRowCount = 3, PalletColumnCount = 15, Lay = 1, DeviceNo = "EVEDL12ZDDB02",IpAddress = "192.169.0.162", Port = 102, LowerLeft = true, Clockwise = true },
+            new(){ Id = 3, SiteCode = "12J", LineCode = "12J-CPBZ-123", ProductType = "LF234", MaterialBoxRow = 2, MaterialBoxColumn = 16, PalletRowCount = 3, PalletColumnCount = 15, Lay = 6, DeviceNo = "EVEDL12ZDDB03", IpAddress = "192.169.0.142", Port = 102, LowerLeft = false, Clockwise = true },
+            new(){ Id = 4, SiteCode = "12J", LineCode = "12J-CPBZ-124", ProductType = "A33", MaterialBoxRow = 3, MaterialBoxColumn = 8, PalletRowCount = 4, PalletColumnCount = 8, Lay = 5, DeviceNo = "EVEDL12ZDDB04",   IpAddress = "192.169.0.122", Port = 102, LowerLeft = true, Clockwise = false },
+            new(){ Id = 5, SiteCode = "12J", LineCode = "12J-CPBZ-125", ProductType = "M32", MaterialBoxRow = 2, MaterialBoxColumn = 16, PalletRowCount = 3, PalletColumnCount = 15, DeviceNo = "EVEDL12ZDDB05", IpAddress = "192.169.0.102", Port = 102, LowerLeft = false, Clockwise = true },
         ]);
 
         builder.Entity<SortingBatteryModelTable>().HasData([

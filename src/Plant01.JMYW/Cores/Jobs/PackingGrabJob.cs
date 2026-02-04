@@ -60,7 +60,7 @@ public class PackingGrabJob : IJob
 
         // 转换PLC抓取数据 -> 抓取位置、电芯槽位
         Instances.Logs.Add($"{message} >>> 解析抓取数据");
-        PackingHelper.ParseGrabbedSegment(plcData.GrabbedSegment, plcData.GrabbedArray, out short grabPosition, out short[] grabSlots);
+        PackingHelper.ParseGrabbedSegment(plcData.GrabbedSegment, plcData.GrabbedArray, out short grabPosition, out int[] grabSlots);
         Instances.Logs.Add($"{message} >>> 最终抓取位置：{grabPosition}线，电芯槽位：{string.Join("，", grabSlots)}");
         // 托盘
         if (destination == 1)
@@ -80,7 +80,8 @@ public class PackingGrabJob : IJob
             }
 
             // 转换PLC放置数据 -> 放置层、放置槽位
-            PackingHelper.ParsePutSegment(device.ProductType, plcData.PutSegment, plcData.GrabbedArray, out short floor, out short[] putSlots);
+            //PackingHelper.ParsePutSegment(device.ProductType, plcData.PutSegment, plcData.GrabbedArray, out short floor, out short[] putSlots);
+            var (floor, putSlots) = PackingHelper.GetSegmentElements(device.PalletRowCount,device.PalletColumnCount,device.Lay, plcData.PutSegment, plcData.GrabbedArray);
 
             if (grabSlots.Length != putSlots.Length)
             {

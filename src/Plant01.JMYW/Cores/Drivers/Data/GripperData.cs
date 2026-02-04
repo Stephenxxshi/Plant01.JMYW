@@ -154,7 +154,7 @@ namespace Plant01.WCS.Cores.Drivers.Data
         #region 放置托盘段
         private short putSegment;
         /// <summary>
-        /// 放置托盘段（一共放48个电芯，四个一组分成12个位置）
+        /// 托盘放置抓数（第几抓）
         /// </summary>
         public short PutSegment
         {

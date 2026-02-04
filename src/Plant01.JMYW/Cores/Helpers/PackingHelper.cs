@@ -10,7 +10,7 @@
         /// <param name="lowerLeft">首抓位置</param>
         /// <param name="originalSolt">原始位置</param>
         /// <returns></returns>
-        internal static short ConvertInitialSlot(string productType, bool lowerLeft, short originalSolt)
+        internal static int ConvertInitialSlot(string productType, bool lowerLeft, int originalSolt)
         {
             if (productType == "M32")
             {
@@ -163,7 +163,7 @@
         /// <param name="grabbedArray">抓取信号</param>
         /// <param name="linePos">线位</param>
         /// <param name="slots">槽位</param>
-        internal static void ParseGrabbedSegment(short grabbedSegment, bool[] grabbedArray, out short linePos, out short[] slots)
+        internal static void ParseGrabbedSegment(short grabbedSegment, bool[] grabbedArray, out short linePos, out int[] slots)
         {
             switch (grabbedSegment)
             {
@@ -260,7 +260,7 @@
             Instances.Logs.Add($"解析抓取段：{grabbedSegment}，线位：{linePos}，槽位：{string.Join(",", slots)}");
 
             #region 过滤没有抓取的槽位
-            var _indexes = new List<short>();
+            var _indexes = new List<int>();
             for (var i = 0; i < slots.Length; i++)
             {
                 if (grabbedArray[i])
@@ -315,7 +315,7 @@
                 floor = 7;
             }
 
-            if (productType == "M32" || productType == "A33")
+            if (productType == "M32")
             {
                 slots = (putSegment % 12) switch
                 {
@@ -334,7 +334,7 @@
                     _ => []
                 };
             }
-            if(productType == "M11")
+            else if (productType == "M11")
             {
                 slots = (putSegment % 12) switch
                 {
@@ -353,9 +353,13 @@
                     _ => []
                 };
             }
-           
+            else
+            {
+                slots = [];
+            }
 
-                Instances.Logs.Add($"解析放置段：{putSegment}，层：{floor}，槽位：{string.Join(",", slots)}");
+
+            Instances.Logs.Add($"解析放置段：{putSegment}，层：{floor}，槽位：{string.Join(",", slots)}");
 
             #region 过滤没有抓取的槽位
             var _indexes = new List<short>();
@@ -369,6 +373,75 @@
             slots = [.. _indexes];
             Instances.Logs.Add($"过滤后槽位：{string.Join(",", slots)}");
             #endregion
+        }
+        #endregion
+
+        #region 解析PLC放置段
+        /// <summary>
+        /// 根据全局段编号（1-based）和掩码，获取对应的层号和有效元素列表。
+        /// </summary>
+        /// <param name="L">层数（≥1）</param>
+        /// <param name="row">每层行数（≥1）</param>
+        /// <param name="column">每行列数（≥1）</param>
+        /// <param name="segmentId">全局段编号（从1开始）</param>
+        /// <param name="mask">长度为4的布尔掩码，mask[0]对应段内第1个元素</param>
+        /// <returns>(layer, elements)</returns>
+        public static (int layer, int[] slots) GetSegmentElements(
+            int L, int row, int column,
+            int segmentId,
+            bool[] mask)
+        {
+            // 参数校验
+            if (L < 1 || row < 1 || column < 1)
+                throw new ArgumentException("L、M、N 必须 ≥ 1");
+            if (mask == null || mask.Length != 4)
+                throw new ArgumentException("mask 必须是非空且长度为 4 的布尔数组");
+            if (segmentId < 1)
+                throw new ArgumentOutOfRangeException(nameof(segmentId), "段编号必须 ≥ 1");
+
+            const int SEG_SIZE = 4;
+            int segmentsPerRow = (column + SEG_SIZE - 1) / SEG_SIZE;     // 每行段数（向上取整）
+            int segmentsPerLayer = row * segmentsPerRow;              // 每层段数
+            int totalSegments = L * segmentsPerLayer;               // 总段数
+
+            if (segmentId > totalSegments)
+                throw new ArgumentOutOfRangeException(nameof(segmentId),
+                    $"段编号最大为 {totalSegments}，当前输入为 {segmentId}");
+
+            // 转为 0-based 内部计算
+            int seg0 = segmentId - 1;
+
+            // 定位层（0-based）
+            int layer0 = seg0 / segmentsPerLayer;
+            int segInLayer0 = seg0 % segmentsPerLayer;
+
+            // 定位行（0-based）
+            int row0 = segInLayer0 / segmentsPerRow;
+            int segInRow0 = segInLayer0 % segmentsPerRow;
+
+            // 计算该段在行内的列范围（0-based）
+            int startCol0 = segInRow0 * SEG_SIZE;
+            int endCol0 = Math.Min(startCol0 + SEG_SIZE, column);
+            int actualCount = endCol0 - startCol0; // 实际元素个数（1～4）
+
+            // 计算该段第一个元素的自然数值（1-based）
+            int totalCellsPerLayer = row * column;
+            int offsetFromLayerStart = row0 * column + startCol0; // 从本层起始到该段首元素的偏移（0-based）
+            int firstValue = layer0 * totalCellsPerLayer + offsetFromLayerStart + 1;
+
+            // 生成该段所有元素
+            var rawElements = Enumerable.Range(firstValue, actualCount).ToList();
+
+            // 应用掩码：只取前 actualCount 位中 mask[i] == true 的元素
+            var filteredElements = new List<int>();
+            for (int i = 0; i < actualCount; i++)
+            {
+                if (mask[i])
+                    filteredElements.Add(rawElements[i]);
+            }
+
+            // 返回 1-based 层号
+            return (layer: layer0 + 1, slots: filteredElements.ToArray());
         }
         #endregion
     }

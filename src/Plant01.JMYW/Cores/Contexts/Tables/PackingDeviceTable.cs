@@ -1,6 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using Microsoft.EntityFrameworkCore;
 
-using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Plant01.WCS.Cores.Contexts.Tables
 {
@@ -15,16 +15,31 @@ namespace Plant01.WCS.Cores.Contexts.Tables
         [Comment("产品类型"), Column(Order = 1)]
         public string ProductType { get; set; }
 
-        [Comment("设备IP"), Column(Order = 2)]
+        [Comment("料框行数量"), Column(Order = 2)]
+        public int MaterialBoxRow { get; set; }
+
+        [Comment("料框列数量"), Column(Order = 3)]
+        public int MaterialBoxColumn { get; set; }
+
+        [Comment("托盘行数量"), Column(Order = 4)]
+        public int PalletRowCount { get; set; }
+
+        [Comment("托盘列数量"), Column(Order = 5)]
+        public int PalletColumnCount { get; set; }
+
+        [Comment("层数"),Column(Order =6)]
+        public int Lay { get; set; }
+
+        [Comment("设备IP"), Column(Order = 7)]
         public string IpAddress { get; set; }
 
-        [Comment("设备端口"), Column(Order = 3)]
+        [Comment("设备端口"), Column(Order = 8)]
         public ushort Port { get; set; }
 
-        [Comment("首抓位置"), Column(Order = 4)]
+        [Comment("首抓位置"), Column(Order = 9)]
         public bool LowerLeft { get; set; }
 
-        [Comment("正时针旋转"), Column(Order = 5)]
+        [Comment("正时针旋转"), Column(Order = 10)]
         public bool Clockwise { get; set; }
     }
 }

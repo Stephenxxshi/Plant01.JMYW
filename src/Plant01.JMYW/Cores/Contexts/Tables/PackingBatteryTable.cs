@@ -12,7 +12,7 @@ namespace Plant01.WCS.Cores.Contexts.Tables
     public class PackingBatteryTable : ExtendFields
     {
         [Comment("线位"), Column(Order = 1)]
-        public short Location { get; set; }
+        public int Location { get; set; }
 
         [Comment("电芯类型"), Column(Order = 2)]
         public string ProductType { get; set; }
@@ -27,19 +27,19 @@ namespace Plant01.WCS.Cores.Contexts.Tables
         public string Identification { get; set; }
 
         [Comment("原始槽位"), Column(Order = 6)]
-        public short OriginalSolt { get; set; }
+        public int OriginalSolt { get; set; }
 
         [Comment("料框槽位"), Column(Order = 7)]
-        public short InitialSlot { get; set; }
+        public int InitialSlot { get; set; }
 
         [Comment("中转槽位"), Column(Order = 8)]
-        public short? TransferSlot { get; set; }
+        public int? TransferSlot { get; set; }
 
         [Comment("托盘槽位"), Column(Order = 9)]
-        public short? FinalSlot { get; set; }
+        public int? FinalSlot { get; set; }
 
         [Comment("托盘层"), Column(Order = 10)]
-        public short? FinalLayer { get; set; }
+        public int? FinalLayer { get; set; }
 
         [Comment("打包结果"), Column(Order = 11)]
         public string? PackResult { get; set; }
