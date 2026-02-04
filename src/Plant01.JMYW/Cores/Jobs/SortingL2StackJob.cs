@@ -11,6 +11,11 @@ namespace Plant01.WCS.Cores.Jobs
     {
         public async Task Execute(IJobExecutionContext context)
         {
+            // 启动时的时间/防篡改检查未通过则不运行功能
+            if (!Instances.IsFeatureAllowed)
+            {
+                return;
+            }
             if (context.MergedJobDataMap.Get("Data") is not Stacker plc)
             {
                 return;

@@ -151,6 +151,22 @@ namespace Plant01.WCS.Views
         {
             Loaded += async (s, e) =>
             {
+                // 在启动时进行时间/防篡改检查，决定是否允许某些功能运行
+                try
+                {
+                    Instances.IsFeatureAllowed = await Plant01.WCS.Cores.Helpers.TimeGuard.CheckAsync();
+                    if (!Instances.IsFeatureAllowed)
+                    {
+                        Instances.Logs.Add("[TimeGuard] 功能因时间限制被禁用");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LogUtility.LogError(ex, "MainWindow.TimeGuard");
+                    Instances.Logs.Add("[TimeGuard] 时间检查失败，默认禁用部分功能");
+                    Instances.IsFeatureAllowed = false;
+                }
+
                 await SetJob();
                 // 默认页面
                 DefaultFrame.Content = new DashboardPage();

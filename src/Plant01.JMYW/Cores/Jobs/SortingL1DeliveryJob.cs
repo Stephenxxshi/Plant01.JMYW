@@ -16,6 +16,11 @@ public class SortingL1DeliveryJob : IJob
 {
     public async Task Execute(IJobExecutionContext context)
     {
+            // 启动时的时间/防篡改检查未通过则不运行功能
+            if (!Instances.IsFeatureAllowed)
+            {
+                return;
+            }
         var jobDataMap = context.JobDetail.JobDataMap;
         if (jobDataMap.Get("Data") is not Stacker plc)
         {

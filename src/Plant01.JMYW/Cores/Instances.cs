@@ -17,6 +17,16 @@ public static class Instances
     public static List<ComboBoxSets> SortingBatteryModels { get; } = [];
     public static ObservableCollection<string> Logs { get; } = [];
 
+    /// <summary>
+    /// 是否允许执行打包等功能（由启动时的时间检查决定）
+    /// </summary>
+    public static bool IsFeatureAllowed { get; set; } = true;
+
+    /// <summary>
+    /// 是否本地运行，模拟MES数据
+    /// </summary>
+    public static bool IsLocalRun { get; set; } = true;
+
     public static int RequiredPrintQty
     {
         get

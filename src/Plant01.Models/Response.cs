@@ -44,7 +44,7 @@
         /// <summary>
         /// 数据
         /// </summary>
-        public TClass Data { get;  set; }
+        public TClass Data { get; protected set; }
         /// <summary>
         /// 成功
         /// </summary>

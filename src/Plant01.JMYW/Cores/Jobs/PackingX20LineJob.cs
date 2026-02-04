@@ -19,6 +19,11 @@ public class PackingX20LineJob : IJob
 {
     public async Task Execute(IJobExecutionContext context)
     {
+        // 启动时的时间/防篡改检查未通过则不运行功能
+        if (!Instances.IsFeatureAllowed)
+        {
+            return;
+        }
         if (context.MergedJobDataMap.Get("Data") is not Yaskawa plc)
         {
             return;
@@ -49,21 +54,21 @@ public class PackingX20LineJob : IJob
 
         var device = await dbContext.PackingDevice.SingleAsync(m => m.LineCode == plcData.UDID);
 
-        Response<BatteryEntity[]> response = new Response<BatteryEntity[]>();
-        if (device.DeviceNo == "EVEDL12ZDDB04")
+        Response<BatteryEntity[]> response;
+        if (Instances.IsLocalRun)
         {
             List<BatteryEntity> batteryEntities = new List<BatteryEntity>();
-            for (int i = 0; i < 3*8; i++)
+            for (int i = 0; i < device.MaterialBoxRow * device.MaterialBoxColumn; i++)
             {
                 BatteryEntity batteryEntity = new BatteryEntity()
                 {
-                    Identification = "04QCE83230200JG1LALALA" + (i + 1).ToString("D2"),
+                    Identification = Guid.NewGuid().ToString(),
                     Location = i + 1,
                     OriginalSolt = i + 1,
-                }; 
+                };
                 batteryEntities.Add(batteryEntity);
             }
-            response.Data = batteryEntities.ToArray();
+            response = Response<BatteryEntity[]>.ToSuccess(batteryEntities.ToArray());
         }
         else
         {
@@ -77,19 +82,19 @@ public class PackingX20LineJob : IJob
             });
         }
 
-        //if (!response.IsSuccess)
-        //{
-        //    Instances.Logs.Add($"{message} >>> {response.Message}");
-        //    await plc.WriteX20FailureAsync();
-        //    return;
-        //}
+        if (!response.IsSuccess)
+        {
+            Instances.Logs.Add($"{message} >>> {response.Message}");
+            await plc.WriteX20FailureAsync();
+            return;
+        }
 
-        //if (response.Data.Length == 0)
-        //{
-        //    Instances.Logs.Add($"{message} >>> 电芯数据为零");
-        //    await plc.WriteX20FailureAsync();
-        //    return;
-        //}
+        if (response.Data.Length == 0)
+        {
+            Instances.Logs.Add($"{message} >>> 电芯数据为零");
+            await plc.WriteX20FailureAsync();
+            return;
+        }
 
         try
         {
@@ -111,7 +116,7 @@ public class PackingX20LineJob : IJob
                 PalletCode = palletCode,
                 Identification = m.Identification,
                 OriginalSolt = m.OriginalSolt,
-                InitialSlot = PackingHelper.ConvertSlotNumber(device.MaterialBoxRow, device.MaterialBoxColumn,m.OriginalSolt, device.LowerLeft)
+                InitialSlot = PackingHelper.ConvertSlotNumber(device.MaterialBoxRow, device.MaterialBoxColumn, m.OriginalSolt, device.LowerLeft)
             }).OrderBy(m => m.OriginalSolt).ToArray();
 
             await dbContext.PackingBattery.AddRangeAsync(batteries);

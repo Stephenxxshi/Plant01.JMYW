@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
 using Plant01.Frameworks.Utilities;
+using Plant01.Models;
 using Plant01.WCS.Cores.Contexts.Tables;
 using Plant01.WCS.Cores.Drivers;
 using Plant01.WCS.Cores.Forms;
@@ -16,6 +17,12 @@ public class PackingX09LineJob : IJob
 {
     public async Task Execute(IJobExecutionContext context)
     {
+        // 根据启动时的 TimeGuard 判断是否允许功能运行
+        if (!Instances.IsFeatureAllowed)
+        {
+            return;
+        }
+
         var jobDataMap = context.JobDetail.JobDataMap;
 
         if (jobDataMap.Get("Data") is not Yaskawa plc)
@@ -116,7 +123,7 @@ public class PackingX09LineJob : IJob
             #endregion
 
             #region MES
-            var request = new MesBatteryPackingRequest
+            MesBatteryPackingRequest request = new MesBatteryPackingRequest
             {
                 DeviceNo = device.DeviceNo,
                 SiteCode = device.SiteCode,
@@ -149,7 +156,12 @@ public class PackingX09LineJob : IJob
                 })]
             };
 
-            var response = await MesRepository.BatteryPacking(request);
+            Response<BatteryEntity[]> response;
+            if (Instances.IsLocalRun)
+            {
+                response = Response<BatteryEntity[]>.ToSuccess(new BatteryEntity[0]);
+            }
+            else response = await MesRepository.BatteryPacking(request);
             if (!response.IsSuccess)
             {
                 Instances.Logs.Add($"{message} >>> 箱唛 [ {request.BoxNumber} ] 打包失败，：{response.Message ?? "MES无错误信息反馈"}");
