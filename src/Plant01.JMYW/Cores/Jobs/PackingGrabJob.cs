@@ -81,7 +81,7 @@ public class PackingGrabJob : IJob
 
             // 转换PLC放置数据 -> 放置层、放置槽位
             //PackingHelper.ParsePutSegment(device.ProductType, plcData.PutSegment, plcData.GrabbedArray, out short floor, out short[] putSlots);
-            var (floor, putSlots) = PackingHelper.GetSegmentElements(device.PalletRowCount,device.PalletColumnCount,device.Lay, plcData.PutSegment, plcData.GrabbedArray);
+            var (floor, putSlots) = PackingHelper.GetSegmentElements(device.Lay, device.PalletRowCount,device.PalletColumnCount, plcData.PutSegment, plcData.GrabbedArray);
 
             if (grabSlots.Length != putSlots.Length)
             {

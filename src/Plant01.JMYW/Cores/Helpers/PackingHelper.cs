@@ -155,6 +155,51 @@
         }
         #endregion
 
+        #region MES槽位转换成PLC槽位
+        /// <summary>
+        /// 将第一套系统（行优先）的坐标 (row1, col1) 转换为第二套系统（列优先，从下往上）的坐标。
+        /// </summary>
+        /// <param name="row">托盘行数</param>
+        /// <param name="column">托盘列数</param>
+        /// <param name="row1">第一套系统的行号（1-based）</param>
+        /// <param name="col1">第一套系统的列号（1-based）</param>
+        /// <param name="startCorner">起始角落："left" 表示左下角开始（第M行第1列为1），
+        ///                          "right" 表示右下角开始（第M行第N列为1）</param>
+        /// <returns>第二套系统中的 (行号, 列号)，均为1-based</returns>
+        /// <exception cref="ArgumentException">当参数无效时抛出</exception>
+        /// <summary>
+        /// 将第一套系统（行优先）的槽位编号转换为第二套系统（列优先、从下往上）的槽位编号。
+        /// </summary>
+        /// <param name="row">行数</param>
+        /// <param name="column">列数</param>
+        /// <param name="slot1">第一套系统的槽位编号（1 到 M*N）</param>
+        /// <param name="startCorner">"left" 表示左下角开始，"right" 表示右下角开始</param>
+        /// <returns>第二套系统中的槽位编号</returns>
+        public static int ConvertSlotNumber(int row, int column, int slot1, bool leftDown)
+        {
+            if (row <= 0 || column <= 0)
+                throw new ArgumentException("M 和 N 必须大于 0。");
+            if (slot1 < 1 || slot1 > row * column)
+                throw new ArgumentException($"slot1 必须在 1 到 {row * column} 之间。");
+
+            // Step 1: 由 slot1 反推行列 (1-based)
+            int i = (slot1 - 1) / column + 1;   // 行
+            int j = (slot1 - 1) % column + 1;   // 列
+
+            // Step 2: 计算第二套系统的编号
+            int rowsBelow = row - i;         // 当前行下面有多少整行（即前面已编号的行数）
+
+            if (leftDown)
+            {
+                return rowsBelow * column + j;
+            }
+            else // "right"
+            {
+                return rowsBelow * column + (column - j + 1);
+            }
+        }
+        #endregion
+
         #region 解析PLC抓取段
         /// <summary>
         /// 解析PLC抓取段
@@ -380,19 +425,19 @@
         /// <summary>
         /// 根据全局段编号（1-based）和掩码，获取对应的层号和有效元素列表。
         /// </summary>
-        /// <param name="L">层数（≥1）</param>
+        /// <param name="lay">层数（≥1）</param>
         /// <param name="row">每层行数（≥1）</param>
         /// <param name="column">每行列数（≥1）</param>
         /// <param name="segmentId">全局段编号（从1开始）</param>
         /// <param name="mask">长度为4的布尔掩码，mask[0]对应段内第1个元素</param>
         /// <returns>(layer, elements)</returns>
         public static (int layer, int[] slots) GetSegmentElements(
-            int L, int row, int column,
+            int lay, int row, int column,
             int segmentId,
             bool[] mask)
         {
             // 参数校验
-            if (L < 1 || row < 1 || column < 1)
+            if (lay < 1 || row < 1 || column < 1)
                 throw new ArgumentException("L、M、N 必须 ≥ 1");
             if (mask == null || mask.Length != 4)
                 throw new ArgumentException("mask 必须是非空且长度为 4 的布尔数组");
@@ -402,7 +447,7 @@
             const int SEG_SIZE = 4;
             int segmentsPerRow = (column + SEG_SIZE - 1) / SEG_SIZE;     // 每行段数（向上取整）
             int segmentsPerLayer = row * segmentsPerRow;              // 每层段数
-            int totalSegments = L * segmentsPerLayer;               // 总段数
+            int totalSegments = lay * segmentsPerLayer;               // 总段数
 
             if (segmentId > totalSegments)
                 throw new ArgumentOutOfRangeException(nameof(segmentId),
