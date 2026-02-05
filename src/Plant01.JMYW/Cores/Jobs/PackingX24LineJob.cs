@@ -61,15 +61,20 @@ public class PackingX24LineJob : IJob
         if (Instances.IsLocalRun)
         {
             List<BatteryEntity> batteryEntities = new List<BatteryEntity>();
+            var rng = Random.Shared;
             for (int i = 0; i < device.MaterialBoxRow * device.MaterialBoxColumn; i++)
             {
-                BatteryEntity batteryEntity = new BatteryEntity()
+                if (rng.NextDouble() < 0.8)
                 {
-                    Identification = Guid.NewGuid().ToString(),
-                    Location = i + 1,
-                    OriginalSolt = i + 1,
-                };
-                batteryEntities.Add(batteryEntity);
+                    //int originalSolt = (rng.NextDouble() < 0.8) ? i + 1 : 0; // 80% 概率为 i+1，20% 为 0
+                    BatteryEntity batteryEntity = new BatteryEntity()
+                    {
+                        Identification = Guid.NewGuid().ToString(),
+                        OriginalSolt = i + 1,
+                    };
+                    batteryEntities.Add(batteryEntity);
+
+                }
             }
             response = Response<BatteryEntity[]>.ToSuccess(batteryEntities.ToArray());
         }

@@ -136,6 +136,7 @@ public class PackingGrabJob : IJob
                 batteries[i].ContainerCode = containerCode;
                 batteries[i].FinalLayer = floor;
                 batteries[i].FinalSlot = putSlots[i];
+                batteries[i].TransferSlot = null;
                 batteries[i].UpdatedAt = DateTime.Now;
             }
             dbContext.PackingBattery.UpdateRange(batteries);

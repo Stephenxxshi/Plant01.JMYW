@@ -25,13 +25,22 @@ public static class Instances
     /// <summary>
     /// 是否本地运行，模拟MES数据
     /// </summary>
-    public static bool IsLocalRun { get; set; } = true;
+    public static bool IsLocalRun
+    {
+        get
+        {
+            if (!bool.TryParse(ConfigurationManager.AppSettings["IsLocalRun"], out bool isLocalRun))
+            {
+                isLocalRun = false;
+            }
+            return isLocalRun;
+        }
+    }
 
     public static int RequiredPrintQty
     {
         get
         {
-
             if (!int.TryParse(ConfigurationManager.AppSettings["RequiredPrintQty"], out int requiredPrintQty))
             {
                 requiredPrintQty = 1;
