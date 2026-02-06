@@ -157,7 +157,7 @@ public class PackingX09LineJob : IJob
             };
 
             Response<BatteryEntity[]> response;
-            if (Instances.IsLocalRun)
+            if (Instances.IsLocalRun && device.LineCode == "12J-CPBZ-124")
             {
                 response = Response<BatteryEntity[]>.ToSuccess(new BatteryEntity[0]);
             }

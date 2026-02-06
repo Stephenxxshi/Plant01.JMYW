@@ -55,13 +55,14 @@ public class PackingX20LineJob : IJob
         var device = await dbContext.PackingDevice.SingleAsync(m => m.LineCode == plcData.UDID);
 
         Response<BatteryEntity[]> response;
-        if (Instances.IsLocalRun)
+        if (Instances.IsLocalRun && device.LineCode == "12J-CPBZ-124")
         {
             List<BatteryEntity> batteryEntities = new List<BatteryEntity>();
             var rng = Random.Shared;
             for (int i = 0; i < device.MaterialBoxRow * device.MaterialBoxColumn; i++)
             {
-                if (rng.NextDouble() < 0.8)
+                //if (rng.NextDouble() < 0.8)
+                if (true)
                 {
                     //int originalSolt = (rng.NextDouble() < 0.8) ? i + 1 : 0; // 80% 概率为 i+1，20% 为 0
                     BatteryEntity batteryEntity = new BatteryEntity()
