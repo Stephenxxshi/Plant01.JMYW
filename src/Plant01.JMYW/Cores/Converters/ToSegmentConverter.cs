@@ -27,7 +27,7 @@ namespace Plant01.WCS.Cores.Converters
 
             if (putDestination == 1) // 托盘位
             {
-                var (floor, slots) = PackingHelper.GetSegmentElements(device.Lay, device.MaterialBoxRow, device.MaterialBoxColumn, putSegment, grabbedArray);
+                var (floor, slots) = PackingHelper.GetSegmentElements(device.Lay, device.PalletRowCount, device.PalletColumnCount, putSegment, grabbedArray);
                 return $"[ 托盘 {floor} 层 ] {string.Join(", ", slots)}";
             }
             else if (putDestination == 2) // 中转台

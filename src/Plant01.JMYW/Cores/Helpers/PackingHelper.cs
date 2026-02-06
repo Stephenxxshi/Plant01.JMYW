@@ -425,19 +425,20 @@
         /// <summary>
         /// 根据全局段编号（1-based）和掩码，获取对应的层号和有效元素列表。
         /// </summary>
-        /// <param name="lay">层数（≥1）</param>
-        /// <param name="row">每层行数（≥1）</param>
-        /// <param name="column">每行列数（≥1）</param>
+        /// <param name="palletLay">层数（≥1）</param>
+        /// <param name="palletRow">每层行数（≥1）</param>
+        /// <param name="palletColumn">每行列数（≥1）</param>
         /// <param name="segmentId">全局段编号（从1开始）</param>
         /// <param name="mask">长度为4的布尔掩码，mask[0]对应段内第1个元素</param>
         /// <returns>(layer, elements)</returns>
         public static (int layer, int[] slots) GetSegmentElements(
-            int lay, int row, int column,
+            int palletLay, int palletRow, int palletColumn,
             int segmentId,
             bool[] mask)
         {
+            Instances.Logs.Add($"解析放置段：层数={palletLay}，行数={palletRow}，列数={palletColumn}，段编号={segmentId}，掩码=[{string.Join(",", mask)}]");
             // 参数校验
-            if (lay < 1 || row < 1 || column < 1)
+            if (palletLay < 1 || palletRow < 1 || palletColumn < 1)
                 throw new ArgumentException("L、M、N 必须 ≥ 1");
             if (mask == null || mask.Length != 4)
                 throw new ArgumentException("mask 必须是非空且长度为 4 的布尔数组");
@@ -445,9 +446,9 @@
                 throw new ArgumentOutOfRangeException(nameof(segmentId), "段编号必须 ≥ 1");
 
             const int SEG_SIZE = 4;
-            int segmentsPerRow = (column + SEG_SIZE - 1) / SEG_SIZE;     // 每行段数（向上取整）
-            int segmentsPerLayer = row * segmentsPerRow;              // 每层段数
-            int totalSegments = lay * segmentsPerLayer;               // 总段数
+            int segmentsPerRow = (palletColumn + SEG_SIZE - 1) / SEG_SIZE;     // 每行段数（向上取整）
+            int segmentsPerLayer = palletRow * segmentsPerRow;              // 每层段数
+            int totalSegments = palletLay * segmentsPerLayer;               // 总段数
 
             if (segmentId > totalSegments)
                 throw new ArgumentOutOfRangeException(nameof(segmentId),
@@ -466,12 +467,12 @@
 
             // 计算该段在行内的列范围（0-based）
             int startCol0 = segInRow0 * SEG_SIZE;
-            int endCol0 = Math.Min(startCol0 + SEG_SIZE, column);
+            int endCol0 = Math.Min(startCol0 + SEG_SIZE, palletColumn);
             int actualCount = endCol0 - startCol0; // 实际元素个数（1～4）
 
             // 计算该段第一个元素的自然数值（1-based）
-            int totalCellsPerLayer = row * column;
-            int offsetFromLayerStart = row0 * column + startCol0; // 从本层起始到该段首元素的偏移（0-based）
+            int totalCellsPerLayer = palletRow * palletColumn;
+            int offsetFromLayerStart = row0 * palletColumn + startCol0; // 从本层起始到该段首元素的偏移（0-based）
             int firstValue = layer0 * totalCellsPerLayer + offsetFromLayerStart + 1;
 
             // 生成该段所有元素
