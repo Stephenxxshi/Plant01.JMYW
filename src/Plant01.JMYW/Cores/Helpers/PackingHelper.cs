@@ -2,7 +2,7 @@
 {
     internal static class PackingHelper
     {
-        #region MES槽位转换成PLC槽位
+        #region MES槽位转换成PLC槽位 老版本
         /// <summary>
         /// MES槽位转换成PLC槽位
         /// </summary>

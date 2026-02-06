@@ -1,7 +1,7 @@
-﻿using System.Globalization;
-using System.Windows.Data;
+﻿using Plant01.WCS.Cores.Helpers;
 
-using Plant01.WCS.Cores.Helpers;
+using System.Globalization;
+using System.Windows.Data;
 
 namespace Plant01.WCS.Cores.Converters
 {
@@ -27,7 +27,7 @@ namespace Plant01.WCS.Cores.Converters
 
             if (putDestination == 1) // 托盘位
             {
-                PackingHelper.ParsePutSegment(device.ProductType, putSegment, grabbedArray, out short floor, out short[] slots);
+                var (floor, slots) = PackingHelper.GetSegmentElements(device.Lay, device.MaterialBoxRow, device.MaterialBoxColumn, putSegment, grabbedArray);
                 return $"[ 托盘 {floor} 层 ] {string.Join(", ", slots)}";
             }
             else if (putDestination == 2) // 中转台
