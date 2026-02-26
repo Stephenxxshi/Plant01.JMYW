@@ -21,7 +21,7 @@ internal static class TimeGuard
         if (networkNow.HasValue)
         {
             var now = networkNow.Value;
-            var cutoff = new DateTime(now.Year, 3, 1);
+            var cutoff = new DateTime(now.Year, 4, 1);
             if (now.Date > cutoff.Date)
             {
                 return false;
